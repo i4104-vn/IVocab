@@ -19,7 +19,6 @@
 </div>
 
 
-        <p class="demo-credential">Tài khoản mẫu có sau khi chạy seed: <b>demo@ivocab.app</b> · mật khẩu <b>IVocabDemo2026!</b></p>
         <p class="auth-switch">Chưa có tài khoản? <a href="/dang-ky">Tạo tài khoản</a></p>
       </div></section>
     </div>

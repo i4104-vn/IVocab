@@ -25,7 +25,7 @@
           </div>
           <div class="package-form-summary">
             <div><span>Trạng thái lưu</span><strong data-package-save-status>Chưa lưu</strong></div>
-            <div><span>Tác giả</span><strong data-package-author>Minh Anh</strong></div>
+            <div><span>Tác giả</span><strong data-package-author>—</strong></div>
             <div><span>Số từ</span><strong data-package-count-copy>0 từ</strong></div>
           </div>
           <div class="package-form-actions"><button class="btn btn-primary" type="submit" data-save-package>Lưu bộ từ</button><button class="btn btn-soft" type="button" data-toggle-package-public aria-pressed="false">Công khai bộ từ</button></div>

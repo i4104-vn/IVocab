@@ -1,6 +1,19 @@
-composer.phar
+/.env
+/.env.*
+!/.env.example
+/composer.phar
 /vendor/
+/storage/*.sqlite
+/storage/*.sqlite-*
+/storage/logs/*
+!/storage/logs/.gitkeep
+/.phpunit.cache/
+/coverage/
+/.idea/
+/.vscode/
+**/.DS_Store
+**/Thumbs.db
+*.log
 
-# Commit your application's lock file https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control
-# You may choose to ignore a library lock file http://getcomposer.org/doc/02-libraries.md#lock-file
-# composer.lock
+# ftp-sync credentials
+.vscode/ftp-sync.json

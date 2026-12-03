@@ -5,7 +5,7 @@
   const page = body.dataset.page || 'dashboard';
   const packageId = body.dataset.packageId || '';
   const pageMode = body.dataset.mode || '';
-  const privatePages = new Set(['dashboard', 'library', 'package-form', 'words', 'session']);
+  const privatePages = new Set(['dashboard', 'browse', 'library', 'package-form', 'words', 'session']);
   const $one = (selector, root = document) => root.querySelector(selector);
   const $all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   let account = null;
@@ -252,7 +252,15 @@
         if (first) $one('#continue-link')?.setAttribute('href', studyPath(first.id));
         renderCalendar(data.calendar, shownMonth, monthStart);
       }).fail((xhr, status) => {
-        if (status !== 'abort') showToast(messageFrom(xhr, 'Không tải được tổng quan học tập.'));
+        if (status === 'abort') return;
+        if (xhr.status === 401) { requireLogin(); return; }
+        $all('[data-stat]').forEach((node) => { node.textContent = '—'; });
+        $all('[data-streak-chip]').forEach((node) => { node.textContent = '—'; });
+        const summary = $one('[data-dashboard-summary]');
+        if (summary) summary.textContent = 'Không tải được dữ liệu học tập.';
+        const list = $one('[data-dashboard-list]');
+        if (list) list.innerHTML = '<tr><td colspan="5" class="empty-state">Không tải được danh sách bộ từ.</td></tr>';
+        showToast(messageFrom(xhr, 'Không tải được tổng quan học tập.'));
       });
     };
 
@@ -364,7 +372,10 @@
           selected = full;
           renderDetail(full);
         }
-      }).fail((xhr) => showToast(messageFrom(xhr, 'Không tải được thông tin bộ từ.')));
+      }).fail((xhr) => {
+        if (xhr.status === 401) { requireLogin(); return; }
+        showToast(messageFrom(xhr, 'Không tải được thông tin bộ từ.'));
+      });
     };
 
     const load = () => {
@@ -382,9 +393,12 @@
         else renderDetail(null);
       }).fail((xhr, status) => {
         if (status === 'abort') return;
+        if (xhr.status === 401) { requireLogin(); return; }
         items = [];
         pagination = { total: 0 };
+        selected = null;
         renderRows();
+        renderDetail(null);
         if (empty) { empty.hidden = false; empty.textContent = 'Không tải được bộ từ. Hãy thử lại sau.'; }
         showToast(messageFrom(xhr, 'Không tải được mục Khám phá.'));
       });
@@ -445,9 +459,9 @@
   function initLibrary() {
     const list = $one('[data-library-list]');
     if (!list) return;
+    const count = $one('[data-library-count]');
     api('GET', '/packages').done((response) => {
       const packages = Array.isArray(response.data) ? response.data.map(normalizePackage) : [];
-      const count = $one('[data-library-count]');
       if (count) count.textContent = `${packages.length} bộ từ`;
       if (!packages.length) {
         list.innerHTML = '<div class="empty-state">Bạn chưa có bộ từ nào. Hãy khám phá thư viện cộng đồng để lưu bộ đầu tiên.</div>';
@@ -466,6 +480,8 @@
       }).join('');
     }).fail((xhr) => {
       if (xhr.status === 401) { requireLogin(); return; }
+      if (count) count.textContent = '—';
+      list.innerHTML = '<div class="empty-state">Không tải được thư viện của bạn.</div>';
       showToast(messageFrom(xhr, 'Không tải được thư viện của bạn.'));
     });
   }
@@ -538,6 +554,12 @@
       refresh();
     }).fail((xhr) => {
       if (xhr.status === 401) { requireLogin(); return; }
+      const list = $one('.u014-list', component);
+      const progressLabel = $one('[data-words-progress]');
+      const progressText = $one('[data-word-percent]');
+      if (progressLabel) progressLabel.textContent = '—';
+      if (progressText) progressText.textContent = '—';
+      if (list) list.innerHTML = '<li class="u014-empty">Không tải được danh sách từ.</li>';
       showToast(messageFrom(xhr, 'Không tải được danh sách từ.'));
     });
   }
@@ -818,7 +840,14 @@
       renderWords();
       return;
     }
-    api('GET', '/packages/' + encodeURIComponent(id)).done((response) => loadData(response.data || {}))
+    form.setAttribute('aria-busy', 'true');
+    $all('input, select, textarea, button', form).forEach((control) => { control.disabled = true; });
+    api('GET', '/packages/' + encodeURIComponent(id)).done((response) => {
+      loadData(response.data || {});
+      form.removeAttribute('aria-busy');
+      $all('input, select, textarea, button', form).forEach((control) => { control.disabled = false; });
+      if (deleteButton) deleteButton.hidden = false;
+    })
       .fail((xhr) => {
         if (xhr.status === 401) { requireLogin(); return; }
         showToast(messageFrom(xhr, 'Không tải được bộ từ cần chỉnh sửa.'));

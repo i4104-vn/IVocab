@@ -293,7 +293,6 @@ kbd { min-width: 28px; padding: 4px 7px; border: 1px solid var(--app-line); bord
 .auth-form-inner h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.04em; }
 .auth-form-inner > p { color: var(--app-muted); font-size: 13px; }
 .auth-form-inner .u403 { margin: 18px auto 4px; }
-.demo-credential { margin: 6px auto 0; color: var(--app-muted); font-size: 11px; text-align: center; }
 .signup-form { display: grid; gap: 14px; margin-top: 22px; }
 .signup-form .btn { width: 100%; }
 .auth-switch { margin: 18px 0 0; color: var(--app-muted); font-size: 12px; text-align: center; }

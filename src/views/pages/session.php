@@ -2,12 +2,12 @@
   <main class="study-main" data-study-main>
     <div class="study-progress" role="progressbar" aria-label="Tiến độ buổi học" aria-valuemin="0" aria-valuemax="100" data-session-progress><span class="study-progress-fill"></span></div>
     <section data-study-content>
-      <p class="study-type" data-study-type>Động từ · B2</p>
-      <h1 class="study-word" data-study-word>negotiate</h1>
-      <p class="study-pronunciation" data-study-pronunciation>/nɪˈɡoʊ.ʃi.eɪt/</p>
+      <p class="study-type" data-study-type>Đang tải từ…</p>
+      <h1 class="study-word" data-study-word></h1>
+      <p class="study-pronunciation" data-study-pronunciation></p>
       <div class="study-divider"></div>
-      <p class="study-meaning" data-study-meaning>thảo luận về một vấn đề để đi đến thống nhất</p>
-      <p class="study-example" data-study-example>“We need to negotiate a deadline that works for both teams.”</p>
+      <p class="study-meaning" data-study-meaning></p>
+      <p class="study-example" data-study-example hidden></p>
     </section>
     <section class="study-complete" data-study-complete><p class="eyebrow">HOÀN THÀNH BUỔI HỌC</p><h1>Làm tốt lắm!</h1><p class="page-subtitle" data-complete-summary>Bạn đã ôn xong các từ trong bộ này.</p><a class="btn btn-primary" data-complete-words href="/bo-tu/">Xem tiến độ bộ từ</a></section>
   </main>
