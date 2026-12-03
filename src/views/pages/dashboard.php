@@ -63,8 +63,6 @@
               <th scope="col">Bộ từ</th>
               <th scope="col">Chủ đề</th>
               <th scope="col">Số từ</th>
-              <th scope="col">Tiến độ</th>
-              <th scope="col">Thao tác</th>
             </tr>
           </thead>
           <tbody data-dashboard-list></tbody>

@@ -5,13 +5,11 @@
         <a class="text-link" href="/thu-vien">Bộ từ của tôi</a> / Danh sách từ
       </p>
       <h1 data-words-title>Danh sách từ</h1>
-      <p class="page-subtitle" data-words-summary>
-        Từ đã thuộc được đánh dấu. Chọn một từ để cập nhật trạng thái.
-      </p>
     </div>
-    <a class="btn btn-primary" data-start-package href="/hoc/<?= $escape($packageId) ?>"
-      >▶ Bắt đầu học</a
-    >
+    <div class="page-head-actions">
+      <a class="btn btn-quiet" href="/bo-tu/<?= rawurlencode((string) $packageId) ?>/sua">Sửa bộ từ</a>
+      <a class="btn btn-primary" data-start-package href="/hoc/<?= $escape($packageId) ?>">▶ Bắt đầu học</a>
+    </div>
   </section>
   <div class="word-page-grid">
     <section class="section-panel">
@@ -46,21 +44,21 @@
     </section>
     <aside>
       <div class="word-side-note">
-        <p class="eyebrow">Học bộ từ này</p>
-        <h2 data-note-title>Bộ từ</h2>
+        <div class="word-package-title">
+          <h2 data-note-title>Bộ từ</h2>
+          <span class="status-pill is-private" data-note-status>Riêng tư</span>
+        </div>
         <p data-note-description>
           Thông tin và tiến độ sẽ được tải từ thư viện của bạn.
         </p>
-        <div class="progress-wrap">
-          <progress
-            class="progress-track"
-            aria-label="Tiến độ học bộ từ"
-            data-word-progress
-            value="0"
-            max="100"
-          >
-            0%</progress
-          ><span class="progress-label" data-word-percent>—</span>
+        <div class="word-package-facts" aria-label="Thông tin bộ từ">
+          <div class="word-package-fact"><span>Chủ đề</span><strong data-note-category>—</strong></div>
+          <div class="word-package-fact"><span>Trình độ</span><strong data-note-level>—</strong></div>
+          <div class="word-package-fact"><span>Số từ</span><strong data-note-word-count>—</strong></div>
+          <div class="word-package-fact"><span>Đã thuộc</span><strong data-note-learned-count>—</strong></div>
+          <div class="word-package-fact"><span>Cần học</span><strong data-note-remaining-count>—</strong></div>
+          <div class="word-package-fact"><span>Tác giả</span><strong data-note-author>—</strong></div>
+          <div class="word-package-fact"><span>Cập nhật</span><strong data-note-updated>—</strong></div>
         </div>
         <a
           class="btn btn-primary word-start-button"

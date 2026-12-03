@@ -3,8 +3,8 @@ import { BasePage } from '../common/base-page.js';
 export default class DashboardPage extends BasePage {
   init() {
     const {
-      $one, $all, api, messageFrom, showToast, escapeHtml, number, normalizePackage,
-      packagePath, editPath, progressOf, setAccount, requireLogin,
+      $one, $all, api, messageFrom, showToast, number,
+      packagePath, setAccount, requireLogin,
       formatMonth, renderCalendar, account
     } = this;
     const monthStart = new Date();
@@ -46,7 +46,7 @@ export default class DashboardPage extends BasePage {
         const summary = $one('[data-dashboard-summary]');
         if (summary) summary.textContent = 'Không tải được tổng quan học tập.';
         const list = $one('[data-dashboard-list]');
-        if (list) list.innerHTML = '<tr><td colspan="5" class="empty-state">Không tải được danh sách bộ từ.</td></tr>';
+        if (list) list.innerHTML = '<tr><td colspan="3" class="empty-state">Không tải được danh sách bộ từ.</td></tr>';
         showToast(messageFrom(xhr, 'Không tải được tổng quan học tập.'));
       });
     };
@@ -63,23 +63,33 @@ export default class DashboardPage extends BasePage {
   }
 
   renderDashboardPackages(packages) {
-    const { $one, escapeHtml, normalizePackage, packagePath, editPath, progressOf } = this;
+    const { $one, $all, escapeHtml, normalizePackage, packagePath, progressOf, navigateTo } = this;
     const list = $one('[data-dashboard-list]');
     if (!list) return;
     if (!packages.length) {
-      list.innerHTML = '<tr><td colspan="5" class="empty-state">Bạn chưa có bộ từ nào. Hãy khám phá cộng đồng hoặc tạo bộ từ đầu tiên.</td></tr>';
+      list.innerHTML = '<tr><td colspan="3" class="empty-state">Bạn chưa có bộ từ nào. Hãy khám phá cộng đồng hoặc tạo bộ từ đầu tiên.</td></tr>';
       return;
     }
     list.innerHTML = packages.slice(0, 3).map((item) => {
       const pack = normalizePackage(item);
       const progress = progressOf(pack);
-      return `<tr>
-        <td><div class="dashboard-package"><span class="package-art" aria-hidden="true">✦</span><div class="dashboard-package-copy"><strong>${escapeHtml(pack.title)}</strong><small>${escapeHtml(pack.description || 'Bộ từ đã lưu trong thư viện của bạn.')}</small></div></div></td>
+      return `<tr class="dashboard-package-row" data-dashboard-package-row data-href="${packagePath(pack.id)}" tabindex="0" role="link" aria-label="Mở bộ từ ${escapeHtml(pack.title)}">
+        <td><div class="dashboard-package"><div class="dashboard-package-copy"><strong>${escapeHtml(pack.title)}</strong><div class="dashboard-package-progress"><progress class="dashboard-progress-track" aria-label="Tiến độ ${escapeHtml(pack.title)}" value="${progress}" max="100">${progress}%</progress><span class="progress-label">${progress}%</span></div></div></div></td>
         <td><span class="category-tag">${escapeHtml(pack.category)}</span></td>
         <td class="dashboard-word-count">${pack.wordCount.toLocaleString('vi-VN')} từ</td>
-        <td><a class="dashboard-progress" href="${packagePath(pack.id)}" aria-label="Xem trạng thái từ vựng của ${escapeHtml(pack.title)}"><progress class="dashboard-progress-track" aria-label="Tiến độ ${escapeHtml(pack.title)}" value="${progress}" max="100">${progress}%</progress><span class="progress-label">${progress}%</span></a></td>
-        <td><div class="dashboard-actions"><a class="btn btn-primary" href="${packagePath(pack.id)}">Học</a><a class="btn btn-quiet" href="${editPath(pack.id)}">Sửa</a></div></td>
       </tr>`;
     }).join('');
+    $all('[data-dashboard-package-row]', list).forEach((row) => {
+      const openPackage = () => navigateTo(row.dataset.href);
+      row.addEventListener('click', (event) => {
+        if (event.target.closest('a,button,input,select,textarea')) return;
+        openPackage();
+      });
+      row.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        openPackage();
+      });
+    });
   }
 }

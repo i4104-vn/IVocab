@@ -19,15 +19,15 @@
     <div class="app-shell">
       <header class="site-header">
         <a class="brand" href="/" aria-label="Trang tổng quan IVocab">
-          <span class="brand-mark" aria-hidden="true"
-            ><svg viewBox="0 0 24 24">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
               <path
                 d="M5 5.5h5.7a3.3 3.3 0 0 1 3.3 3.3v9.7H8.2A3.2 3.2 0 0 0 5 21V5.5Z"
               />
               <path
                 d="M19 5.5h-2a3 3 0 0 0-3 3v10h3.2A3.8 3.8 0 0 1 21 21V7.5a2 2 0 0 0-2-2Z"
-              /></svg
-          ></span>
+              /></svg>
+            </span>
           <span>IVocab</span>
         </a>
         <nav class="primary-nav" aria-label="Điều hướng chính">

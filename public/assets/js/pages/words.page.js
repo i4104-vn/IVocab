@@ -4,7 +4,7 @@ export default class WordsPage extends BasePage {
   init() {
     const {
       $one, $all, api, messageFrom, showToast, escapeHtml, normalizePackage,
-      normalizeWord, requireLogin, studyPath, packageId
+      normalizeWord, formatDate, requireLogin, studyPath, packageId
     } = this;
     const container = $one('[data-word-list]');
     if (!container || !packageId) return;
@@ -12,9 +12,6 @@ export default class WordsPage extends BasePage {
     const table = $one('[data-word-table]', container);
     const loading = $one('[data-word-loading]', container);
     if (!rows || !table || !loading) return;
-    const progressTrack = $one('[data-word-progress]');
-    const progressText = $one('[data-word-percent]');
-    const summary = $one('[data-words-summary]');
     const progressLabel = $one('[data-words-progress]');
     $all('[data-start-package]').forEach((link) => { link.href = studyPath(packageId); });
 
@@ -24,9 +21,29 @@ export default class WordsPage extends BasePage {
       const title = $one('[data-words-title]');
       const noteTitle = $one('[data-note-title]');
       const noteDescription = $one('[data-note-description]');
+      const noteCategory = $one('[data-note-category]');
+      const noteLevel = $one('[data-note-level]');
+      const noteWordCount = $one('[data-note-word-count]');
+      const noteLearnedCount = $one('[data-note-learned-count]');
+      const noteRemainingCount = $one('[data-note-remaining-count]');
+      const noteAuthor = $one('[data-note-author]');
+      const noteUpdated = $one('[data-note-updated]');
+      const noteStatus = $one('[data-note-status]');
       if (title) title.textContent = pack.title;
       if (noteTitle) noteTitle.textContent = pack.title;
       if (noteDescription) noteDescription.textContent = pack.description || 'Luyện tập bộ từ này hoặc đánh dấu những từ bạn đã biết. Tiến độ được lưu riêng trong bản sao này.';
+      if (noteCategory) noteCategory.textContent = pack.category;
+      if (noteLevel) noteLevel.textContent = pack.level;
+      if (noteWordCount) noteWordCount.textContent = `${pack.wordCount.toLocaleString('vi-VN')} từ`;
+      if (noteLearnedCount) noteLearnedCount.textContent = `${pack.learnedCount.toLocaleString('vi-VN')}/${pack.wordCount.toLocaleString('vi-VN')} từ`;
+      if (noteRemainingCount) noteRemainingCount.textContent = Math.max(0, pack.wordCount - pack.learnedCount).toLocaleString('vi-VN');
+      if (noteAuthor) noteAuthor.textContent = pack.author || 'Người học IVocab';
+      if (noteUpdated) noteUpdated.textContent = formatDate(pack.updated_at || pack.updatedAt) || 'Chưa cập nhật';
+      if (noteStatus) {
+        noteStatus.textContent = pack.isPublic ? 'Công khai' : 'Riêng tư';
+        noteStatus.classList.toggle('is-public', pack.isPublic);
+        noteStatus.classList.toggle('is-private', !pack.isPublic);
+      }
       $all('[data-start-package]').forEach((link) => { link.href = studyPath(pack.id); });
       rows.innerHTML = words.length ? words.map((word, index) => `<tr>
         <td class="word-table-term">${escapeHtml(word.word)}</td>
@@ -43,11 +60,9 @@ export default class WordsPage extends BasePage {
       const refresh = () => {
         const learned = words.filter((word) => word.learned).length;
         const total = words.length;
-        const percent = total ? Math.round(learned / total * 100) : 0;
-        if (progressTrack) progressTrack.value = percent;
-        if (progressText) progressText.textContent = `${percent}%`;
         if (progressLabel) progressLabel.textContent = `${learned}/${total} từ đã thuộc`;
-        if (summary) summary.textContent = `${learned}/${total} từ đã thuộc · Chọn một từ để cập nhật trạng thái.`;
+        if (noteLearnedCount) noteLearnedCount.textContent = `${learned.toLocaleString('vi-VN')}/${total.toLocaleString('vi-VN')} từ`;
+        if (noteRemainingCount) noteRemainingCount.textContent = Math.max(0, total - learned).toLocaleString('vi-VN');
         inputs.forEach((input, index) => {
           const word = words[index];
           if (!word) return;
@@ -79,7 +94,6 @@ export default class WordsPage extends BasePage {
     }).fail((xhr) => {
       if (xhr.status === 401) { requireLogin(); return; }
       if (progressLabel) progressLabel.textContent = '—';
-      if (progressText) progressText.textContent = '—';
       loading.classList.add('is-error');
       const loadingText = $one('[data-word-loading-text]', loading);
       if (loadingText) loadingText.textContent = 'Không tải được danh sách từ.';
