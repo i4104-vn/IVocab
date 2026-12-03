@@ -9,7 +9,6 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
                 <input type="search" data-public-search placeholder="Tìm tên bộ từ, tác giả hoặc chủ đề" autocomplete="off" aria-label="Tìm tên bộ từ, tác giả hoặc chủ đề">
               </label>
-              <label class="filter-control"><span>Chủ đề</span><select data-public-category aria-label="Lọc bộ từ theo chủ đề"><option value="">Tất cả chủ đề</option><option>Giao tiếp</option><option>Công sở</option><option>Du lịch</option><option>Kinh doanh</option><option>Ẩm thực</option><option>Ngữ pháp</option><option>Học thuật</option><option>IELTS</option><option>Động từ</option><option>Phát âm</option><option>Thiên nhiên</option><option>Cá nhân</option></select></label>
               <span class="results-count" data-package-count>Đang tải…</span>
             </div>
             <div class="explore-table-scroll">

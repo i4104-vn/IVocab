@@ -27,6 +27,7 @@ return static function (Router $router): void {
             $auth = [AuthMiddleware::class];
             $router->get('/', [PackageController::class, 'index'], $auth);
             $router->post('/', [PackageController::class, 'create'], $auth);
+            $router->get('/categories', [PackageController::class, 'categories'], $auth);
             $router->get('/{id}', [PackageController::class, 'show'], $auth);
             $router->patch('/{id}', [PackageController::class, 'update'], $auth);
             $router->delete('/{id}', [PackageController::class, 'delete'], $auth);

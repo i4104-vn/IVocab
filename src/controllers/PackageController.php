@@ -20,6 +20,11 @@ final class PackageController
         return Response::json(['data' => $this->packages->listForUser($this->userId($request))]);
     }
 
+    public function categories(Request $request, array $parameters): Response
+    {
+        return Response::json(['data' => $this->packages->categoriesForUser($this->userId($request))]);
+    }
+
     public function explore(Request $request, array $parameters): Response
     {
         $search = InputValidator::text($request->query('q', ''), 120) ?? '';

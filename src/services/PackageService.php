@@ -34,6 +34,27 @@ final class PackageService
         );
     }
 
+    public function categoriesForUser(int $userId): array
+    {
+        $packages = array_merge(
+            $this->packages->query()->where('user_id', $userId)->get(),
+            $this->packages->query()->where('is_public', true)->get()
+        );
+        $categories = [];
+
+        foreach ($packages as $package) {
+            $category = trim((string) $package->category);
+
+            if ($category !== '') {
+                $categories[$category] = $category;
+            }
+        }
+
+        $categories = array_values($categories);
+        usort($categories, 'strnatcasecmp');
+        return $categories;
+    }
+
     public function create(int $userId, array $input): VocabularyPackage
     {
         $title = InputValidator::text($input['title'] ?? null, 120);

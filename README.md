@@ -56,6 +56,7 @@ Khi triển khai Apache, đặt document root vào thư mục `public/`. Mã ngu
 - `GET /api/v2/explore?q=&category=&page=&limit=`
 - `GET /api/v2/explore/{id}` (tối đa 100 từ xem trước)
 - `GET|POST /api/v2/packages`
+- `GET /api/v2/packages/categories` (chủ đề của bộ riêng và bộ công khai)
 - `GET|PATCH|DELETE /api/v2/packages/{id}`
 - `POST /api/v2/packages/{id}/save`
 - `POST /api/v2/packages/{id}/words`
