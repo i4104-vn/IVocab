@@ -1,0 +1,26 @@
+{
+  "name": "ivocab/vocabulary-app",
+  "description": "IVocab lightweight PHP MVC vocabulary learning app",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\Apps\\Core\\": "src/apps/core/",
+      "App\\Apps\\Core\\Middleware\\": "src/apps/core/Middleware/",
+      "App\\Apps\\Engine\\Database\\Migrations\\": "src/apps/engine/database/migrations/",
+      "App\\Apps\\Engine\\Database\\Seeders\\": "src/apps/engine/database/seeders/",
+      "App\\Apps\\Engine\\Database\\": "src/apps/engine/database/",
+      "App\\Apps\\Engine\\Views\\": "src/apps/engine/views/",
+      "App\\Apps\\Helper\\": "src/apps/helper/",
+      "App\\Apps\\Libs\\": "src/apps/libs/",
+      "App\\Controllers\\": "src/controllers/",
+      "App\\Models\\": "src/models/",
+      "App\\Services\\": "src/services/",
+      "App\\Utils\\": "src/utils/"
+    }
+  }
+}

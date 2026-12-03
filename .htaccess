@@ -1,0 +1,14 @@
+Options -Indexes
+<FilesMatch "^\.(?!well-known)">
+Require all denied
+</FilesMatch>
+RewriteEngine On
+RewriteRule ^(?:src|storage|bin|vendor)(?:/|$) - [F,END,NC]
+RewriteRule ^(?:\.git|\.aws|\.codex|\.agents)(?:/|$) - [F,END,NC]
+RewriteRule ^(?:\.env|bootstrap\.php|composer\.(?:json|lock))$ - [F,END,NC]
+RewriteRule ^assets/(.*)$ public/assets/$1 [END]
+RewriteRule ^public/ - [F,END,NC]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [END]
+RewriteRule ^ public/index.php [QSA,END]

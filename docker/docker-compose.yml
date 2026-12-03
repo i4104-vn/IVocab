@@ -1,0 +1,60 @@
+name: ivocab
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    env_file:
+      - ../.env
+    environment:
+      DB_HOST: ${DB_HOST:-mysql}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-ivocab}
+      DB_USER: ${DB_USER:-ivocab}
+      DB_PASSWORD: ${DB_PASSWORD:-ivocab-local}
+    volumes:
+      - ivocab-storage:/var/www/html/storage
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.4
+    profiles: [mysql]
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-ivocab}
+      MYSQL_USER: ${DB_USER:-ivocab}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-ivocab-local}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-local}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: [postgres]
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ivocab}
+      POSTGRES_USER: ${DB_USER:-ivocab}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ivocab-local}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  ivocab-storage:
+  mysql-data:
+  postgres-data:

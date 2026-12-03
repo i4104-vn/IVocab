@@ -1,0 +1,890 @@
+[
+  {
+    "id": "everyday-english",
+    "legacyTitle": "Everyday English",
+    "title": "Tiếng Anh giao tiếp hằng ngày",
+    "category": "Giao tiếp",
+    "level": "Mọi trình độ",
+    "wordCount": 240,
+    "description": "Từ vựng và cách diễn đạt quen thuộc cho chào hỏi, trò chuyện và sắp xếp kế hoạch.",
+    "author": "Minh Phạm",
+    "updated": "03/12/2026",
+    "icon": "✦",
+    "words": [
+      {
+        "word": "approach",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/əˈproʊtʃ/",
+        "meaning": "cách tiếp cận; phương pháp",
+        "example": "We tried a different approach to the project.",
+        "exampleVi": "Chúng tôi đã thử một cách tiếp cận khác cho dự án.",
+        "learned": true
+      },
+      {
+        "word": "convenient",
+        "type": "Tính từ",
+        "level": "B1",
+        "pronunciation": "/kənˈviː.ni.ənt/",
+        "meaning": "thuận tiện; phù hợp",
+        "example": "Is 4 p.m. a convenient time to meet?",
+        "exampleVi": "Gặp lúc 4 giờ chiều có thuận tiện không?",
+        "learned": true
+      },
+      {
+        "word": "prefer",
+        "type": "Động từ",
+        "level": "A2",
+        "pronunciation": "/prɪˈfɜːr/",
+        "meaning": "thích điều gì hơn",
+        "example": "I prefer tea to coffee in the evening.",
+        "exampleVi": "Buổi tối tôi thích trà hơn cà phê.",
+        "learned": true
+      },
+      {
+        "word": "appointment",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/əˈpɔɪnt.mənt/",
+        "meaning": "cuộc hẹn",
+        "example": "She has a dentist appointment on Friday.",
+        "exampleVi": "Cô ấy có lịch hẹn với nha sĩ vào thứ Sáu.",
+        "learned": false
+      },
+      {
+        "word": "reliable",
+        "type": "Tính từ",
+        "level": "B1",
+        "pronunciation": "/rɪˈlaɪ.ə.bəl/",
+        "meaning": "đáng tin cậy",
+        "example": "Our neighbor is a reliable babysitter.",
+        "exampleVi": "Người hàng xóm là người trông trẻ đáng tin cậy.",
+        "learned": false
+      },
+      {
+        "word": "improve",
+        "type": "Động từ",
+        "level": "A2",
+        "pronunciation": "/ɪmˈpruːv/",
+        "meaning": "cải thiện; tiến bộ",
+        "example": "A short walk can improve your mood.",
+        "exampleVi": "Đi bộ một lát có thể cải thiện tâm trạng của bạn.",
+        "learned": false
+      }
+    ]
+  },
+  {
+    "id": "workplace-phrases",
+    "legacyTitle": "Workplace phrases",
+    "title": "Cụm từ nơi công sở",
+    "category": "Công sở",
+    "level": "Trung cấp",
+    "wordCount": 86,
+    "description": "Cách trao đổi trong cuộc họp, cập nhật dự án và phối hợp với đồng nghiệp.",
+    "author": "Linh Trần",
+    "updated": "28/11/2026",
+    "icon": "✦",
+    "words": [
+      {
+        "word": "deadline",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ˈded.laɪn/",
+        "meaning": "hạn chót; thời hạn cuối",
+        "example": "We have a Friday deadline for the first draft.",
+        "exampleVi": "Bản nháp đầu tiên cần hoàn thành trước hạn chót thứ Sáu.",
+        "learned": true
+      },
+      {
+        "word": "agenda",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/əˈdʒen.də/",
+        "meaning": "chương trình nghị sự",
+        "example": "I shared the meeting agenda this morning.",
+        "exampleVi": "Sáng nay tôi đã chia sẻ chương trình cuộc họp.",
+        "learned": true
+      },
+      {
+        "word": "align",
+        "type": "Động từ",
+        "level": "B2",
+        "pronunciation": "/əˈlaɪn/",
+        "meaning": "thống nhất; đồng bộ",
+        "example": "Let’s align on the project goals before we begin.",
+        "exampleVi": "Hãy thống nhất mục tiêu dự án trước khi bắt đầu.",
+        "learned": false
+      },
+      {
+        "word": "follow up",
+        "type": "Cụm động từ",
+        "level": "B2",
+        "pronunciation": "/ˈfɑː.loʊ ʌp/",
+        "meaning": "liên hệ lại; tiếp tục xử lý",
+        "example": "I’ll follow up with a short email tomorrow.",
+        "exampleVi": "Ngày mai tôi sẽ gửi email ngắn để trao đổi tiếp.",
+        "learned": false
+      },
+      {
+        "word": "feedback",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ˈfiːd.bæk/",
+        "meaning": "ý kiến phản hồi",
+        "example": "Your feedback helped us improve the report.",
+        "exampleVi": "Phản hồi của bạn đã giúp chúng tôi cải thiện báo cáo.",
+        "learned": false
+      },
+      {
+        "word": "collaborate",
+        "type": "Động từ",
+        "level": "B2",
+        "pronunciation": "/kəˈlæb.ə.reɪt/",
+        "meaning": "cộng tác; hợp tác",
+        "example": "The design and sales teams collaborate every week.",
+        "exampleVi": "Nhóm thiết kế và kinh doanh cộng tác mỗi tuần.",
+        "learned": false
+      }
+    ]
+  },
+  {
+    "id": "travel-essentials",
+    "legacyTitle": "Travel essentials",
+    "title": "Tiếng Anh du lịch thiết yếu",
+    "category": "Du lịch",
+    "level": "Sơ cấp",
+    "wordCount": 122,
+    "description": "Từ vựng thiết thực về phương tiện, chỗ ở và khám phá những nơi mới.",
+    "author": "Anh Vũ",
+    "updated": "21/11/2026",
+    "icon": "⌖",
+    "words": [
+      {
+        "word": "itinerary",
+        "type": "Danh từ",
+        "level": "B2",
+        "pronunciation": "/aɪˈtɪn.ə.rer.i/",
+        "meaning": "lịch trình chuyến đi",
+        "example": "Our itinerary includes two days in Kyoto.",
+        "exampleVi": "Lịch trình của chúng tôi có hai ngày ở Kyoto.",
+        "learned": true
+      },
+      {
+        "word": "departure",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/dɪˈpɑːr.tʃɚ/",
+        "meaning": "sự khởi hành; giờ khởi hành",
+        "example": "The departure gate changed to number twelve.",
+        "exampleVi": "Cửa khởi hành đã chuyển sang số mười hai.",
+        "learned": false
+      },
+      {
+        "word": "luggage",
+        "type": "Danh từ",
+        "level": "A2",
+        "pronunciation": "/ˈlʌɡ.ɪdʒ/",
+        "meaning": "hành lý",
+        "example": "We left our luggage at the hotel.",
+        "exampleVi": "Chúng tôi để hành lý ở khách sạn.",
+        "learned": false
+      },
+      {
+        "word": "reservation",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ˌrez.ɚˈveɪ.ʃən/",
+        "meaning": "sự đặt chỗ",
+        "example": "I made a reservation for two at the restaurant.",
+        "exampleVi": "Tôi đã đặt chỗ cho hai người tại nhà hàng.",
+        "learned": false
+      },
+      {
+        "word": "platform",
+        "type": "Danh từ",
+        "level": "A2",
+        "pronunciation": "/ˈplæt.fɔːrm/",
+        "meaning": "sân ga",
+        "example": "The train to Hue leaves from platform four.",
+        "exampleVi": "Chuyến tàu đi Huế khởi hành từ sân ga số bốn.",
+        "learned": false
+      },
+      {
+        "word": "nearby",
+        "type": "Trạng từ",
+        "level": "A2",
+        "pronunciation": "/ˌnɪrˈbaɪ/",
+        "meaning": "ở gần; gần đó",
+        "example": "There is a pharmacy nearby.",
+        "exampleVi": "Có một hiệu thuốc ở gần đây.",
+        "learned": false
+      }
+    ]
+  },
+  {
+    "id": "business-english",
+    "legacyTitle": "Business English",
+    "title": "Tiếng Anh kinh doanh",
+    "category": "Kinh doanh",
+    "level": "Trung cấp",
+    "wordCount": 310,
+    "description": "Ngôn ngữ dùng trong đề xuất, đàm phán và giao tiếp công việc tự tin.",
+    "author": "Mai Nguyễn",
+    "updated": "17/11/2026",
+    "icon": "✦",
+    "words": [
+      {
+        "word": "negotiate",
+        "type": "Động từ",
+        "level": "B2",
+        "pronunciation": "/nɪˈɡoʊ.ʃi.eɪt/",
+        "meaning": "đàm phán; thương lượng",
+        "example": "We need to negotiate a deadline that works for both teams.",
+        "exampleVi": "Chúng ta cần đàm phán thời hạn phù hợp với cả hai nhóm.",
+        "learned": false
+      },
+      {
+        "word": "proposal",
+        "type": "Danh từ",
+        "level": "B2",
+        "pronunciation": "/prəˈpoʊ.zəl/",
+        "meaning": "đề xuất; bản kiến nghị",
+        "example": "The client accepted our proposal.",
+        "exampleVi": "Khách hàng đã chấp nhận đề xuất của chúng tôi.",
+        "learned": true
+      },
+      {
+        "word": "revenue",
+        "type": "Danh từ",
+        "level": "B2",
+        "pronunciation": "/ˈrev.ə.nuː/",
+        "meaning": "doanh thu",
+        "example": "Online sales brought in most of the revenue.",
+        "exampleVi": "Doanh thu chủ yếu đến từ hoạt động bán hàng trực tuyến.",
+        "learned": false
+      },
+      {
+        "word": "stakeholder",
+        "type": "Danh từ",
+        "level": "B2",
+        "pronunciation": "/ˈsteɪkˌhoʊl.dɚ/",
+        "meaning": "bên liên quan",
+        "example": "We invited every stakeholder to the planning meeting.",
+        "exampleVi": "Chúng tôi mời tất cả các bên liên quan đến buổi họp kế hoạch.",
+        "learned": false
+      },
+      {
+        "word": "budget",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ˈbʌdʒ.ɪt/",
+        "meaning": "ngân sách",
+        "example": "The team stayed within its quarterly budget.",
+        "exampleVi": "Nhóm đã chi tiêu trong phạm vi ngân sách quý.",
+        "learned": false
+      },
+      {
+        "word": "invoice",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ˈɪn.vɔɪs/",
+        "meaning": "hóa đơn",
+        "example": "Please send the invoice by the end of the month.",
+        "exampleVi": "Vui lòng gửi hóa đơn trước cuối tháng.",
+        "learned": true
+      }
+    ]
+  },
+  {
+    "id": "food-ordering",
+    "legacyTitle": "Food & ordering",
+    "title": "Ẩm thực và gọi món",
+    "category": "Ẩm thực",
+    "level": "Sơ cấp",
+    "wordCount": 54,
+    "description": "Từ và cụm từ hữu ích khi gọi món, hỏi nguyên liệu và trao đổi về đồ ăn.",
+    "author": "Hà Bùi",
+    "updated": "12/11/2026",
+    "icon": "✦",
+    "words": [
+      {
+        "word": "ingredient",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ɪnˈɡriː.di.ənt/",
+        "meaning": "nguyên liệu; thành phần",
+        "example": "Fresh herbs are the main ingredient in this sauce.",
+        "exampleVi": "Rau thơm tươi là nguyên liệu chính của loại sốt này.",
+        "learned": false
+      },
+      {
+        "word": "spicy",
+        "type": "Tính từ",
+        "level": "A2",
+        "pronunciation": "/ˈspaɪ.si/",
+        "meaning": "cay; có nhiều gia vị",
+        "example": "This soup is a little too spicy for me.",
+        "exampleVi": "Món súp này hơi cay quá với tôi.",
+        "learned": false
+      },
+      {
+        "word": "recommend",
+        "type": "Động từ",
+        "level": "B1",
+        "pronunciation": "/ˌrek.əˈmend/",
+        "meaning": "gợi ý; đề xuất",
+        "example": "Could you recommend a vegetarian dish?",
+        "exampleVi": "Bạn có thể gợi ý một món chay không?",
+        "learned": true
+      },
+      {
+        "word": "portion",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ˈpɔːr.ʃən/",
+        "meaning": "khẩu phần",
+        "example": "The portions here are large enough to share.",
+        "exampleVi": "Khẩu phần ở đây đủ lớn để ăn chung.",
+        "learned": false
+      },
+      {
+        "word": "refill",
+        "type": "Danh từ",
+        "level": "A2",
+        "pronunciation": "/ˈriː.fɪl/",
+        "meaning": "phần rót thêm; lần nạp lại",
+        "example": "Would you like a free refill of tea?",
+        "exampleVi": "Bạn có muốn rót thêm trà miễn phí không.",
+        "learned": false
+      },
+      {
+        "word": "appetizer",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ˈæp.ə.taɪ.zɚ/",
+        "meaning": "món khai vị",
+        "example": "We ordered spring rolls as an appetizer.",
+        "exampleVi": "Chúng tôi gọi gỏi cuốn làm món khai vị.",
+        "learned": false
+      }
+    ]
+  },
+  {
+    "id": "phrasal-verbs",
+    "legacyTitle": "Phrasal verbs",
+    "title": "Ngữ pháp qua cụm từ",
+    "category": "Ngữ pháp",
+    "level": "Trung cấp",
+    "wordCount": 150,
+    "description": "Cụm từ và cấu trúc thường gặp, kèm ví dụ để dùng đúng ngữ cảnh.",
+    "author": "Quang Đỗ",
+    "updated": "08/11/2026",
+    "icon": "Aa",
+    "words": [
+      {
+        "word": "although",
+        "type": "Liên từ",
+        "level": "B1",
+        "pronunciation": "/ɔːlˈðoʊ/",
+        "meaning": "mặc dù",
+        "example": "Although it was raining, we went for a walk.",
+        "exampleVi": "Mặc dù trời mưa, chúng tôi vẫn đi dạo.",
+        "learned": false
+      },
+      {
+        "word": "despite",
+        "type": "Giới từ",
+        "level": "B2",
+        "pronunciation": "/dɪˈspaɪt/",
+        "meaning": "mặc dù; bất chấp",
+        "example": "Despite the delay, the event started on time.",
+        "exampleVi": "Bất chấp sự chậm trễ, sự kiện vẫn bắt đầu đúng giờ.",
+        "learned": false
+      },
+      {
+        "word": "clause",
+        "type": "Danh từ",
+        "level": "B2",
+        "pronunciation": "/klɔːz/",
+        "meaning": "mệnh đề",
+        "example": "A sentence can contain more than one clause.",
+        "exampleVi": "Một câu có thể chứa nhiều hơn một mệnh đề.",
+        "learned": false
+      },
+      {
+        "word": "tense",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/tens/",
+        "meaning": "thì (ngữ pháp)",
+        "example": "Use the past tense to describe yesterday’s trip.",
+        "exampleVi": "Dùng thì quá khứ để kể về chuyến đi hôm qua.",
+        "learned": false
+      },
+      {
+        "word": "phrase",
+        "type": "Danh từ",
+        "level": "A2",
+        "pronunciation": "/freɪz/",
+        "meaning": "cụm từ",
+        "example": "This phrase is common in informal conversation.",
+        "exampleVi": "Cụm từ này thường dùng trong hội thoại thân mật.",
+        "learned": false
+      },
+      {
+        "word": "condition",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/kənˈdɪʃ.ən/",
+        "meaning": "điều kiện",
+        "example": "The first conditional describes a possible result.",
+        "exampleVi": "Câu điều kiện loại một diễn tả một kết quả có thể xảy ra.",
+        "learned": false
+      }
+    ]
+  },
+  {
+    "id": "academic-words",
+    "legacyTitle": "Academic words",
+    "title": "Từ vựng học thuật",
+    "category": "Học thuật",
+    "level": "Nâng cao",
+    "wordCount": 190,
+    "description": "Từ vựng thiết yếu cho đọc hiểu, viết luận và thảo luận học thuật.",
+    "author": "Hương Lê",
+    "updated": "02/11/2026",
+    "icon": "Aa",
+    "words": [
+      {
+        "word": "analyze",
+        "type": "Động từ",
+        "level": "B2",
+        "pronunciation": "/ˈæn.ə.laɪz/",
+        "meaning": "phân tích",
+        "example": "Students analyze the results before drawing a conclusion.",
+        "exampleVi": "Sinh viên phân tích kết quả trước khi đưa ra kết luận.",
+        "learned": false
+      },
+      {
+        "word": "evidence",
+        "type": "Danh từ",
+        "level": "B2",
+        "pronunciation": "/ˈev.ə.dəns/",
+        "meaning": "bằng chứng; dẫn chứng",
+        "example": "The researcher found evidence to support the theory.",
+        "exampleVi": "Nhà nghiên cứu tìm thấy bằng chứng ủng hộ giả thuyết.",
+        "learned": true
+      },
+      {
+        "word": "source",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/sɔːrs/",
+        "meaning": "nguồn tài liệu; nguồn tin",
+        "example": "Always check the source of a quotation.",
+        "exampleVi": "Luôn kiểm tra nguồn của một câu trích dẫn.",
+        "learned": false
+      },
+      {
+        "word": "summarize",
+        "type": "Động từ",
+        "level": "B1",
+        "pronunciation": "/ˈsʌm.ə.raɪz/",
+        "meaning": "tóm tắt",
+        "example": "Please summarize the chapter in your own words.",
+        "exampleVi": "Hãy tóm tắt chương này bằng lời của bạn.",
+        "learned": false
+      },
+      {
+        "word": "interpret",
+        "type": "Động từ",
+        "level": "B2",
+        "pronunciation": "/ɪnˈtɝː.prɪt/",
+        "meaning": "diễn giải; giải thích",
+        "example": "It is difficult to interpret the data without context.",
+        "exampleVi": "Thật khó diễn giải dữ liệu nếu không có ngữ cảnh.",
+        "learned": false
+      },
+      {
+        "word": "research",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ˈriː.sɝːtʃ/",
+        "meaning": "nghiên cứu",
+        "example": "Her research focuses on language learning.",
+        "exampleVi": "Nghiên cứu của cô tập trung vào việc học ngôn ngữ.",
+        "learned": false
+      }
+    ]
+  },
+  {
+    "id": "ielts-vocabulary",
+    "legacyTitle": "IELTS vocabulary",
+    "title": "Từ vựng IELTS",
+    "category": "IELTS",
+    "level": "Nâng cao",
+    "wordCount": 320,
+    "description": "Từ vựng giúp trình bày ý tưởng và mô tả xu hướng trong các chủ đề IELTS.",
+    "author": "Ngọc Đặng",
+    "updated": "29/10/2026",
+    "icon": "Aa",
+    "words": [
+      {
+        "word": "significant",
+        "type": "Tính từ",
+        "level": "B2",
+        "pronunciation": "/sɪɡˈnɪf.ɪ.kənt/",
+        "meaning": "đáng kể; quan trọng",
+        "example": "There was a significant increase in public transport use.",
+        "exampleVi": "Việc sử dụng phương tiện công cộng tăng đáng kể.",
+        "learned": false
+      },
+      {
+        "word": "fluctuate",
+        "type": "Động từ",
+        "level": "C1",
+        "pronunciation": "/ˈflʌk.tʃu.eɪt/",
+        "meaning": "dao động; biến động",
+        "example": "Energy prices fluctuate throughout the year.",
+        "exampleVi": "Giá năng lượng biến động trong suốt cả năm.",
+        "learned": false
+      },
+      {
+        "word": "contribute",
+        "type": "Động từ",
+        "level": "B2",
+        "pronunciation": "/kənˈtrɪb.juːt/",
+        "meaning": "đóng góp; góp phần",
+        "example": "Regular exercise contributes to better health.",
+        "exampleVi": "Tập thể dục đều đặn góp phần cải thiện sức khỏe.",
+        "learned": false
+      },
+      {
+        "word": "whereas",
+        "type": "Liên từ",
+        "level": "B2",
+        "pronunciation": "/werˈæz/",
+        "meaning": "trong khi; trái lại",
+        "example": "City rents increased, whereas rural rents stayed stable.",
+        "exampleVi": "Giá thuê ở thành phố tăng, trong khi ở nông thôn vẫn ổn định.",
+        "learned": false
+      },
+      {
+        "word": "sustainable",
+        "type": "Tính từ",
+        "level": "B2",
+        "pronunciation": "/səˈsteɪ.nə.bəl/",
+        "meaning": "bền vững",
+        "example": "The city is investing in sustainable transport.",
+        "exampleVi": "Thành phố đang đầu tư vào giao thông bền vững.",
+        "learned": false
+      },
+      {
+        "word": "consequently",
+        "type": "Trạng từ",
+        "level": "C1",
+        "pronunciation": "/ˈkɑːn.sə.kwənt.li/",
+        "meaning": "do đó; vì vậy",
+        "example": "The sample was small; consequently, the results were limited.",
+        "exampleVi": "Mẫu khảo sát nhỏ; do đó, kết quả còn hạn chế.",
+        "learned": false
+      }
+    ]
+  },
+  {
+    "id": "daily-conversation",
+    "legacyTitle": "Daily conversation",
+    "title": "Hội thoại tự nhiên mỗi ngày",
+    "category": "Giao tiếp",
+    "level": "Mọi trình độ",
+    "wordCount": 140,
+    "description": "Cụm từ tự nhiên cho những cuộc trò chuyện thường ngày và cách hồi đáp.",
+    "author": "Tuấn Hoàng",
+    "updated": "22/10/2026",
+    "icon": "✦",
+    "words": [
+      {
+        "word": "actually",
+        "type": "Trạng từ",
+        "level": "B1",
+        "pronunciation": "/ˈæk.tʃu.ə.li/",
+        "meaning": "thật ra; thực ra",
+        "example": "I thought the shop was closed, but it is actually open.",
+        "exampleVi": "Tôi nghĩ cửa hàng đã đóng cửa, nhưng thực ra vẫn mở.",
+        "learned": false
+      },
+      {
+        "word": "by the way",
+        "type": "Cụm từ",
+        "level": "B1",
+        "pronunciation": "/baɪ ðə weɪ/",
+        "meaning": "nhân tiện",
+        "example": "By the way, have you met our new teacher?",
+        "exampleVi": "Nhân tiện, bạn đã gặp giáo viên mới chưa?",
+        "learned": false
+      },
+      {
+        "word": "sounds good",
+        "type": "Cụm từ",
+        "level": "A2",
+        "pronunciation": "/saʊndz ɡʊd/",
+        "meaning": "nghe hay đấy; được đấy",
+        "example": "Dinner at seven sounds good to me.",
+        "exampleVi": "Ăn tối lúc bảy giờ nghe hợp với tôi đấy.",
+        "learned": true
+      },
+      {
+        "word": "no worries",
+        "type": "Cụm từ",
+        "level": "A2",
+        "pronunciation": "/noʊ ˈwɝː.iz/",
+        "meaning": "không sao đâu",
+        "example": "No worries, I can wait a few minutes.",
+        "exampleVi": "Không sao đâu, tôi có thể đợi vài phút.",
+        "learned": false
+      },
+      {
+        "word": "fair enough",
+        "type": "Cụm từ",
+        "level": "B2",
+        "pronunciation": "/fer ɪˈnʌf/",
+        "meaning": "cũng hợp lý; được thôi",
+        "example": "Fair enough, let’s try your suggestion first.",
+        "exampleVi": "Cũng hợp lý, hãy thử đề xuất của bạn trước.",
+        "learned": false
+      },
+      {
+        "word": "hang out",
+        "type": "Cụm động từ",
+        "level": "B1",
+        "pronunciation": "/hæŋ aʊt/",
+        "meaning": "đi chơi; dành thời gian cùng nhau",
+        "example": "We usually hang out at the park after class.",
+        "exampleVi": "Chúng tôi thường đi chơi ở công viên sau giờ học.",
+        "learned": false
+      }
+    ]
+  },
+  {
+    "id": "common-verbs",
+    "legacyTitle": "Common verbs",
+    "title": "Động từ thông dụng",
+    "category": "Động từ",
+    "level": "Sơ cấp",
+    "wordCount": 96,
+    "description": "Các động từ linh hoạt, dễ áp dụng cùng ví dụ ngắn gọn và thực tế.",
+    "author": "Thảo Trần",
+    "updated": "15/10/2026",
+    "icon": "✦",
+    "words": [
+      {
+        "word": "achieve",
+        "type": "Động từ",
+        "level": "B1",
+        "pronunciation": "/əˈtʃiːv/",
+        "meaning": "đạt được; hoàn thành",
+        "example": "She achieved her goal after months of practice.",
+        "exampleVi": "Cô ấy đạt được mục tiêu sau nhiều tháng luyện tập.",
+        "learned": true
+      },
+      {
+        "word": "avoid",
+        "type": "Động từ",
+        "level": "B1",
+        "pronunciation": "/əˈvɔɪd/",
+        "meaning": "tránh; né",
+        "example": "Try to avoid checking your phone while studying.",
+        "exampleVi": "Hãy cố tránh kiểm tra điện thoại khi đang học.",
+        "learned": false
+      },
+      {
+        "word": "compare",
+        "type": "Động từ",
+        "level": "A2",
+        "pronunciation": "/kəmˈper/",
+        "meaning": "so sánh",
+        "example": "We compared the two plans before choosing one.",
+        "exampleVi": "Chúng tôi so sánh hai kế hoạch trước khi chọn.",
+        "learned": false
+      },
+      {
+        "word": "decide",
+        "type": "Động từ",
+        "level": "A2",
+        "pronunciation": "/dɪˈsaɪd/",
+        "meaning": "quyết định",
+        "example": "They decided to take the earlier train.",
+        "exampleVi": "Họ quyết định đi chuyến tàu sớm hơn.",
+        "learned": false
+      },
+      {
+        "word": "maintain",
+        "type": "Động từ",
+        "level": "B2",
+        "pronunciation": "/meɪnˈteɪn/",
+        "meaning": "duy trì; bảo dưỡng",
+        "example": "It takes effort to maintain a healthy routine.",
+        "exampleVi": "Cần nỗ lực để duy trì thói quen lành mạnh.",
+        "learned": false
+      },
+      {
+        "word": "suggest",
+        "type": "Động từ",
+        "level": "B1",
+        "pronunciation": "/səˈdʒest/",
+        "meaning": "gợi ý; đề xuất",
+        "example": "I suggest taking a short break.",
+        "exampleVi": "Tôi đề xuất nghỉ giải lao một chút.",
+        "learned": false
+      }
+    ]
+  },
+  {
+    "id": "pronunciation-basics",
+    "legacyTitle": "Pronunciation basics",
+    "title": "Nền tảng phát âm",
+    "category": "Phát âm",
+    "level": "Sơ cấp",
+    "wordCount": 76,
+    "description": "Làm quen với âm tiết, trọng âm và nhịp điệu để nói rõ ràng hơn.",
+    "author": "Hana Sato",
+    "updated": "09/10/2026",
+    "icon": "◖",
+    "words": [
+      {
+        "word": "syllable",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ˈsɪl.ə.bəl/",
+        "meaning": "âm tiết",
+        "example": "The word “open” has two syllables.",
+        "exampleVi": "Từ “open” có hai âm tiết.",
+        "learned": false
+      },
+      {
+        "word": "stress",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/stres/",
+        "meaning": "trọng âm",
+        "example": "The stress falls on the second syllable.",
+        "exampleVi": "Trọng âm rơi vào âm tiết thứ hai.",
+        "learned": false
+      },
+      {
+        "word": "intonation",
+        "type": "Danh từ",
+        "level": "B2",
+        "pronunciation": "/ˌɪn.təˈneɪ.ʃən/",
+        "meaning": "ngữ điệu",
+        "example": "Her intonation made the question sound friendly.",
+        "exampleVi": "Ngữ điệu khiến câu hỏi của cô nghe thân thiện.",
+        "learned": false
+      },
+      {
+        "word": "consonant",
+        "type": "Danh từ",
+        "level": "A2",
+        "pronunciation": "/ˈkɑːn.sə.nənt/",
+        "meaning": "phụ âm",
+        "example": "The letter “b” is a consonant.",
+        "exampleVi": "Chữ “b” là một phụ âm.",
+        "learned": false
+      },
+      {
+        "word": "vowel",
+        "type": "Danh từ",
+        "level": "A2",
+        "pronunciation": "/ˈvaʊ.əl/",
+        "meaning": "nguyên âm",
+        "example": "The word “team” contains a long vowel sound.",
+        "exampleVi": "Từ “team” có âm nguyên âm dài.",
+        "learned": false
+      },
+      {
+        "word": "rhythm",
+        "type": "Danh từ",
+        "level": "B2",
+        "pronunciation": "/ˈrɪð.əm/",
+        "meaning": "nhịp điệu",
+        "example": "English rhythm changes when a word is emphasized.",
+        "exampleVi": "Nhịp điệu tiếng Anh thay đổi khi một từ được nhấn mạnh.",
+        "learned": false
+      }
+    ]
+  },
+  {
+    "id": "nature-weather",
+    "legacyTitle": "Nature & weather",
+    "title": "Thiên nhiên và thời tiết",
+    "category": "Thiên nhiên",
+    "level": "Trung cấp",
+    "wordCount": 80,
+    "description": "Diễn tả thời tiết, các mùa và những thay đổi trong môi trường tự nhiên.",
+    "author": "Nam Lê",
+    "updated": "01/10/2026",
+    "icon": "⌖",
+    "words": [
+      {
+        "word": "drought",
+        "type": "Danh từ",
+        "level": "B2",
+        "pronunciation": "/draʊt/",
+        "meaning": "hạn hán",
+        "example": "The region faced a severe drought last summer.",
+        "exampleVi": "Khu vực này trải qua đợt hạn hán nghiêm trọng vào mùa hè năm ngoái.",
+        "learned": false
+      },
+      {
+        "word": "humid",
+        "type": "Tính từ",
+        "level": "B1",
+        "pronunciation": "/ˈhjuː.mɪd/",
+        "meaning": "ẩm; có độ ẩm cao",
+        "example": "It gets hot and humid before the rain.",
+        "exampleVi": "Trời trở nên nóng và ẩm trước khi mưa.",
+        "learned": false
+      },
+      {
+        "word": "forecast",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ˈfɔːr.kæst/",
+        "meaning": "dự báo thời tiết",
+        "example": "The forecast says it will rain this evening.",
+        "exampleVi": "Dự báo cho biết tối nay trời sẽ mưa.",
+        "learned": false
+      },
+      {
+        "word": "breeze",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/briːz/",
+        "meaning": "làn gió nhẹ",
+        "example": "A cool breeze came through the open window.",
+        "exampleVi": "Một làn gió mát thổi qua khung cửa sổ mở.",
+        "learned": false
+      },
+      {
+        "word": "rainfall",
+        "type": "Danh từ",
+        "level": "B2",
+        "pronunciation": "/ˈreɪn.fɔːl/",
+        "meaning": "lượng mưa",
+        "example": "Annual rainfall is lower in this part of the country.",
+        "exampleVi": "Lượng mưa hằng năm thấp hơn ở vùng này.",
+        "learned": false
+      },
+      {
+        "word": "climate",
+        "type": "Danh từ",
+        "level": "B1",
+        "pronunciation": "/ˈklaɪ.mət/",
+        "meaning": "khí hậu",
+        "example": "The island has a warm, tropical climate.",
+        "exampleVi": "Hòn đảo có khí hậu nhiệt đới ấm áp.",
+        "learned": false
+      }
+    ]
+  }
+]
