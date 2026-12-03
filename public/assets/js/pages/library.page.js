@@ -4,7 +4,7 @@ export default class LibraryPage extends BasePage {
   init() {
     const {
       $one, api, messageFrom, showToast, escapeHtml, normalizePackage,
-      packagePath, editPath, studyPath, progressOf, requireLogin
+      packagePath, editPath, progressOf, requireLogin
     } = this;
     const list = $one('[data-library-list]');
     if (!list) return;
@@ -23,7 +23,7 @@ export default class LibraryPage extends BasePage {
           <a class="progress-wrap" href="${packagePath(pack.id)}" aria-label="Xem tiến độ từ đã thuộc trong ${escapeHtml(pack.title)}">
             <progress class="progress-track" aria-label="Tiến độ ${escapeHtml(pack.title)}" value="${progress}" max="100">${progress}%</progress><span class="progress-label">${progress}%</span>
           </a>
-          <div class="card-actions"><a class="btn btn-primary" href="${studyPath(pack.id)}">Học</a><a class="btn btn-quiet" href="${editPath(pack.id)}">Sửa bộ từ</a></div>
+          <div class="card-actions"><a class="btn btn-primary" href="${packagePath(pack.id)}">Học</a><a class="btn btn-quiet" href="${editPath(pack.id)}">Sửa bộ từ</a></div>
         </article>`;
       }).join('');
     }).fail((xhr) => {

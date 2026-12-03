@@ -4,7 +4,7 @@ export default class DashboardPage extends BasePage {
   init() {
     const {
       $one, $all, api, messageFrom, showToast, escapeHtml, number, normalizePackage,
-      packagePath, editPath, studyPath, progressOf, setAccount, requireLogin,
+      packagePath, editPath, progressOf, setAccount, requireLogin,
       formatMonth, renderCalendar, account
     } = this;
     const monthStart = new Date();
@@ -36,7 +36,7 @@ export default class DashboardPage extends BasePage {
         if (summary) summary.textContent = `Bạn có ${packages.length} bộ từ sẵn sàng để tiếp tục học.`;
         this.renderDashboardPackages(packages);
         const first = packages[0];
-        if (first) $one('#continue-link')?.setAttribute('href', studyPath(first.id));
+        if (first) $one('#continue-link')?.setAttribute('href', packagePath(first.id));
         renderCalendar(data.calendar, shownMonth, monthStart);
       }).fail((xhr, status) => {
         if (status === 'abort') return;
@@ -63,7 +63,7 @@ export default class DashboardPage extends BasePage {
   }
 
   renderDashboardPackages(packages) {
-    const { $one, escapeHtml, normalizePackage, packagePath, editPath, studyPath, progressOf } = this;
+    const { $one, escapeHtml, normalizePackage, packagePath, editPath, progressOf } = this;
     const list = $one('[data-dashboard-list]');
     if (!list) return;
     if (!packages.length) {
@@ -78,7 +78,7 @@ export default class DashboardPage extends BasePage {
         <td><span class="category-tag">${escapeHtml(pack.category)}</span></td>
         <td class="dashboard-word-count">${pack.wordCount.toLocaleString('vi-VN')} từ</td>
         <td><a class="dashboard-progress" href="${packagePath(pack.id)}" aria-label="Xem trạng thái từ vựng của ${escapeHtml(pack.title)}"><progress class="dashboard-progress-track" aria-label="Tiến độ ${escapeHtml(pack.title)}" value="${progress}" max="100">${progress}%</progress><span class="progress-label">${progress}%</span></a></td>
-        <td><div class="dashboard-actions"><a class="btn btn-primary" href="${studyPath(pack.id)}">Học</a><a class="btn btn-quiet" href="${editPath(pack.id)}">Sửa</a></div></td>
+        <td><div class="dashboard-actions"><a class="btn btn-primary" href="${packagePath(pack.id)}">Học</a><a class="btn btn-quiet" href="${editPath(pack.id)}">Sửa</a></div></td>
       </tr>`;
     }).join('');
   }
