@@ -11,6 +11,11 @@ final class VocabularyPackage extends Model
     protected static string $table = 'vocabulary_packages';
     protected static array $fillable = ['user_id', 'title', 'description', 'category', 'level', 'is_public'];
 
+    /**
+     * Convert package attributes to a normalized array.
+     *
+     * @return array Package attributes with defaults applied.
+     */
     public function toArray(): array
     {
         $attributes = parent::toArray();
@@ -20,6 +25,11 @@ final class VocabularyPackage extends Model
         return $attributes;
     }
 
+    /**
+     * Get the words of this package ordered by position.
+     *
+     * @return QueryBuilder Query builder scoped to this package.
+     */
     public function words(): QueryBuilder
     {
         return (new VocabularyWord($this->connection))->query()->where('package_id', (int) $this->id)->orderBy('position');

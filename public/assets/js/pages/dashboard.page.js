@@ -77,7 +77,7 @@ export default class DashboardPage extends BasePage {
         <td><div class="dashboard-package"><span class="package-art" aria-hidden="true">✦</span><div class="dashboard-package-copy"><strong>${escapeHtml(pack.title)}</strong><small>${escapeHtml(pack.description || 'Bộ từ đã lưu trong thư viện của bạn.')}</small></div></div></td>
         <td><span class="category-tag">${escapeHtml(pack.category)}</span></td>
         <td class="dashboard-word-count">${pack.wordCount.toLocaleString('vi-VN')} từ</td>
-        <td><a class="dashboard-progress" href="${packagePath(pack.id)}" aria-label="Xem trạng thái từ vựng của ${escapeHtml(pack.title)}"><span class="dashboard-progress-track" role="progressbar" aria-label="Tiến độ ${escapeHtml(pack.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></span><span class="progress-label">${progress}%</span></a></td>
+        <td><a class="dashboard-progress" href="${packagePath(pack.id)}" aria-label="Xem trạng thái từ vựng của ${escapeHtml(pack.title)}"><progress class="dashboard-progress-track" aria-label="Tiến độ ${escapeHtml(pack.title)}" value="${progress}" max="100">${progress}%</progress><span class="progress-label">${progress}%</span></a></td>
         <td><div class="dashboard-actions"><a class="btn btn-primary" href="${studyPath(pack.id)}">Học</a><a class="btn btn-quiet" href="${editPath(pack.id)}">Sửa</a></div></td>
       </tr>`;
     }).join('');

@@ -19,11 +19,10 @@ export default class LibraryPage extends BasePage {
       list.innerHTML = packages.map((pack) => {
         const progress = progressOf(pack);
         return `<article class="library-card">
-          <div class="library-card-top"><div class="library-card-heading"><h3>${escapeHtml(pack.title)}</h3><p>${escapeHtml(pack.description || 'Bộ từ vựng cá nhân của bạn.')}</p></div><span class="status-pill">${escapeHtml(pack.category)}</span></div>
+          <div class="library-card-top"><div class="library-card-heading"><div class="library-card-title"><h3>${escapeHtml(pack.title)}</h3><span class="library-card-count" aria-label="${pack.learnedCount} trên ${pack.wordCount} từ đã thuộc">${pack.learnedCount}/${pack.wordCount} từ</span></div><p>${escapeHtml(pack.description || 'Bộ từ vựng cá nhân của bạn.')}</p></div><span class="status-pill">${escapeHtml(pack.category)}</span></div>
           <a class="progress-wrap" href="${packagePath(pack.id)}" aria-label="Xem tiến độ từ đã thuộc trong ${escapeHtml(pack.title)}">
-            <span class="progress-track" role="progressbar" aria-label="Tiến độ ${escapeHtml(pack.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span class="progress-fill" style="width:${progress}%"></span></span><span class="progress-label">${progress}%</span>
+            <progress class="progress-track" aria-label="Tiến độ ${escapeHtml(pack.title)}" value="${progress}" max="100">${progress}%</progress><span class="progress-label">${progress}%</span>
           </a>
-          <p class="package-meta">${pack.learnedCount}/${pack.wordCount} từ đã thuộc · Chọn thanh tiến độ để xem danh sách</p>
           <div class="card-actions"><a class="btn btn-primary" href="${studyPath(pack.id)}">Học</a><a class="btn btn-quiet" href="${editPath(pack.id)}">Sửa bộ từ</a></div>
         </article>`;
       }).join('');

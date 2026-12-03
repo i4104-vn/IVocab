@@ -40,6 +40,6 @@
     <?= $content ?>
   </div>
   <script src="/assets/vendor/jquery-3.7.1.min.js" defer></script>
-  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/app.js?v=1.0" defer></script>
 </body>
 </html>

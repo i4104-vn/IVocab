@@ -9,8 +9,15 @@ use App\Apps\Engine\Database\TableDefinition;
 
 final class ExtendVocabularyDataAndActivity implements MigrationInterface
 {
+    /**
+     * Extend vocabulary tables and add activity tracking tables.
+     *
+     * @param Schema $schema Schema helper used to alter and create tables.
+     * @return void
+     */
     public function up(Schema $schema): void
     {
+        // Describe optional columns to add when missing.
         $columns = [
             'vocabulary_packages' => [
                 'level' => static fn (TableDefinition $table): TableDefinition => $table->string('level', 60, true)
@@ -23,6 +30,7 @@ final class ExtendVocabularyDataAndActivity implements MigrationInterface
             ]
         ];
 
+        // Add each missing column.
         foreach ($columns as $tableName => $definitions) {
             foreach ($definitions as $column => $define) {
                 if (!$schema->hasColumn($tableName, $column)) {
@@ -31,6 +39,7 @@ final class ExtendVocabularyDataAndActivity implements MigrationInterface
             }
         }
 
+        // Create the package saves table.
         $schema->create('vocabulary_package_saves', static function (TableDefinition $table): void {
             $table->id()
                 ->integer('user_id')
@@ -43,6 +52,7 @@ final class ExtendVocabularyDataAndActivity implements MigrationInterface
                 ->foreign('copy_package_id', 'vocabulary_packages');
         });
 
+        // Create the daily study activity table.
         $schema->create('vocabulary_study_activity', static function (TableDefinition $table): void {
             $table->id()
                 ->integer('user_id')

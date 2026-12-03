@@ -14,6 +14,16 @@ final class DemoSeeder
     private const ACCOUNT_EMAIL = 'demo@ivocab.app';
     private const ACCOUNT_PASSWORD = 'IVocabDemo2026!';
 
+    /**
+     * Create a seeder with the models and services it needs.
+     *
+     * @param User $users User model.
+     * @param VocabularyPackage $packages Package model.
+     * @param VocabularyWord $words Word model.
+     * @param VocabularyStudyActivity $activity Study activity model.
+     * @param PackageService $packageService Service used to copy public packages.
+     * @return void
+     */
     public function __construct(
         private User $users,
         private VocabularyPackage $packages,
@@ -23,8 +33,14 @@ final class DemoSeeder
     ) {
     }
 
+    /**
+     * Seed the demo account, sample packages, and study activity.
+     *
+     * @return array Seeded credentials and summary counts.
+     */
     public function run(): array
     {
+        // Ensure the demo account exists.
         $demoUser = $this->users->query()->where('email', self::ACCOUNT_EMAIL)->first();
 
         if (!$demoUser instanceof User) {
@@ -37,6 +53,7 @@ final class DemoSeeder
 
         $created = 0;
 
+        // Import starter packages and their words.
         foreach ($this->seedPackages() as $index => $seed) {
             $email = 'starter-' . ($index + 1) . '@ivocab.app';
             $author = $this->users->query()->where('email', $email)->first();
@@ -82,6 +99,7 @@ final class DemoSeeder
             }
         }
 
+        // Copy a few public packages into the demo library.
         $library = [];
 
         foreach (['Tiếng Anh giao tiếp hằng ngày', 'Cụm từ nơi công sở', 'Tiếng Anh kinh doanh'] as $title) {
@@ -95,6 +113,7 @@ final class DemoSeeder
             $library[] = $result['package'];
         }
 
+        // Mark first words as learned for the library packages.
         $studyWords = [];
 
         foreach ($library as $package) {
@@ -106,6 +125,7 @@ final class DemoSeeder
             }
         }
 
+        // Log study activity for the past twelve days.
         if ($studyWords !== []) {
             for ($day = 11; $day >= 0; $day--) {
                 $item = $studyWords[$day % count($studyWords)];
@@ -127,6 +147,7 @@ final class DemoSeeder
             }
         }
 
+        // Report what was seeded.
         return [
             'demo_user' => self::ACCOUNT_EMAIL,
             'demo_password' => self::ACCOUNT_PASSWORD,
@@ -135,11 +156,18 @@ final class DemoSeeder
         ];
     }
 
+    /**
+     * Load and normalize starter package seed data.
+     *
+     * @return array Package definitions with model-friendly word fields.
+     */
     private function seedPackages(): array
     {
+        // Read the JSON seed file.
         $data = file_get_contents(__DIR__ . '/starter-packages.json');
         $packages = json_decode($data ?: '[]', true, 512, JSON_THROW_ON_ERROR);
 
+        // Map raw entries to model-friendly fields.
         return array_map(static fn (array $package): array => [
             'title' => $package['title'],
             'author' => $package['author'],

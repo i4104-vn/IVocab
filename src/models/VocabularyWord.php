@@ -10,6 +10,11 @@ final class VocabularyWord extends Model
     protected static string $table = 'vocabulary_words';
     protected static array $fillable = ['package_id', 'term', 'part_of_speech', 'level', 'pronunciation', 'meaning', 'example', 'example_translation', 'position', 'is_learned'];
 
+    /**
+     * Convert word attributes to a normalized array.
+     *
+     * @return array Word attributes with defaults applied.
+     */
     public function toArray(): array
     {
         $attributes = parent::toArray();

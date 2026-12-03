@@ -33,8 +33,7 @@ export default class SessionPage extends BasePage {
           const summary = $one('[data-complete-summary]');
           if (summary) summary.textContent = `Bạn đã ôn ${completedCount} từ trong bộ “${pack.title}”.`;
           if (progress) {
-            progress.setAttribute('aria-valuenow', '100');
-            $one('span', progress).style.width = '100%';
+            progress.value = 100;
           }
           return;
         }
@@ -46,10 +45,7 @@ export default class SessionPage extends BasePage {
         example.textContent = [word.example, word.exampleVi].filter(Boolean).join('\n');
         example.hidden = true;
         const percent = queue.length ? Math.round(position / queue.length * 100) : 0;
-        if (progress) {
-          progress.setAttribute('aria-valuenow', String(percent));
-          $one('.study-progress-fill', progress).style.width = `${percent}%`;
-        }
+        if (progress) progress.value = percent;
         main.setAttribute('aria-label', `Từ ${position + 1}/${queue.length}`);
       };
 

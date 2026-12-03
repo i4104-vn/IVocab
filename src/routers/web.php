@@ -14,6 +14,7 @@ return static function (Router $router): void {
     $router->get('/bo-tu/tao', [PageController::class, 'createPackage'], $auth);
     $router->get('/bo-tu/{id}/sua', [PageController::class, 'editPackage'], $auth);
     $router->get('/bo-tu/{id}', [PageController::class, 'words'], $auth);
+    $router->get('/hoc', [PageController::class, 'session'], $auth);
     $router->get('/hoc/{id}', [PageController::class, 'session'], $auth);
     $router->get('/dang-nhap', [PageController::class, 'login']);
     $router->get('/dang-ky', [PageController::class, 'signup']);

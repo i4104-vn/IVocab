@@ -9,6 +9,12 @@ use App\Apps\Engine\Database\TableDefinition;
 
 final class CreateCoreTables implements MigrationInterface
 {
+    /**
+     * Create the core users, packages, and words tables.
+     *
+     * @param Schema $schema Schema helper used to create tables.
+     * @return void
+     */
     public function up(Schema $schema): void
     {
         $schema->create('users', static function (TableDefinition $table): void {
