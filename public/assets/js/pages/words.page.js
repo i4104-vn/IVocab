@@ -48,15 +48,17 @@ export default class WordsPage extends BasePage {
         if (progressText) progressText.textContent = `${percent}%`;
         if (progressLabel) progressLabel.textContent = `${learned}/${total} từ đã thuộc`;
         if (summary) summary.textContent = `${learned}/${total} từ đã thuộc · Chọn một từ để cập nhật trạng thái.`;
-        states.forEach((state, index) => {
-          if (words[index]) state.textContent = words[index].learned ? 'Đã thuộc' : 'Đang học';
+        inputs.forEach((input, index) => {
+          const word = words[index];
+          if (!word) return;
+          input.setAttribute('aria-label', `${word.word}, ${word.learned ? 'đã thuộc' : 'cần học'}: ${word.meaning}`);
+          if (states[index]) states[index].textContent = word.learned ? 'Đã thuộc' : 'Đang học';
         });
       };
 
       inputs.forEach((input, index) => {
-        const word = words[index];
-        input.setAttribute('aria-label', `${word.word}, ${word.learned ? 'đã thuộc' : 'cần học'}: ${word.meaning}`);
         input.addEventListener('change', () => {
+          const word = words[index];
           const previous = word.learned;
           const next = input.checked;
           input.disabled = true;
