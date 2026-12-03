@@ -111,8 +111,10 @@
     const name = account?.name || '';
     $all('[data-avatar]').forEach((node) => {
       node.textContent = initials(name);
-      node.setAttribute('aria-label', name || 'Tài khoản');
+      node.setAttribute('aria-label', name ? `Tài khoản ${name}, mở menu` : 'Mở menu tài khoản');
     });
+    $all('[data-menu-user-name]').forEach((node) => { node.textContent = name || 'Tài khoản IVocab'; });
+    $all('[data-menu-user-email]').forEach((node) => { node.textContent = account?.email || ''; });
     $all('[data-user-name]').forEach((node) => { node.textContent = name || 'bạn'; });
     $all('[data-user-name-label]').forEach((node) => { node.textContent = name || 'bạn'; });
     $all('[data-logout]').forEach((button) => { button.hidden = !account; });
@@ -153,6 +155,41 @@
       button.disabled = true;
       api('POST', '/auth/logout').always(() => location.assign('/dang-nhap'));
     }));
+  }
+
+  function initUserMenu() {
+    const menu = $one('[data-account-menu]');
+    const trigger = $one('[data-user-menu-trigger]', menu || document);
+    const panel = $one('[data-user-menu-panel]', menu || document);
+    const logout = $one('[data-logout]', menu || document);
+    if (!menu || !trigger || !panel) return;
+
+    const close = (restoreFocus = false) => {
+      panel.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) trigger.focus();
+    };
+    const open = () => {
+      panel.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      logout?.focus();
+    };
+
+    trigger.addEventListener('click', () => {
+      if (panel.hidden) open();
+      else close();
+    });
+    trigger.addEventListener('keydown', (event) => {
+      if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+      event.preventDefault();
+      open();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!menu.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel.hidden) close(true);
+    });
   }
 
   function formatDate(value) {
@@ -1059,6 +1096,7 @@
 
   function boot() {
     initTheme();
+    initUserMenu();
     initLogout();
     api('GET', '/auth/me')
       .done((response) => {
