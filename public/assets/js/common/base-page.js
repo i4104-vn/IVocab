@@ -1,4 +1,5 @@
 import { api, messageFrom } from './api-client.js';
+import { navigateTo } from './page-loading.js';
 import {
   asBoolean,
   escapeHtml,
@@ -38,6 +39,11 @@ export class BasePage {
   progressOf = progressOf;
   formatDate = formatDate;
   requireLogin = requireLogin;
+  navigateTo = navigateTo;
+  safeNextPath = () => {
+    const next = new URLSearchParams(location.search).get('next') || '/';
+    return next.startsWith('/') && !next.startsWith('//') && !next.includes('\\') ? next : '/';
+  };
 
   setAccount = (account) => {
     this.account = account || null;

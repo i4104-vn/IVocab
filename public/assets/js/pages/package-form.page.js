@@ -2,7 +2,11 @@ import { BasePage } from '../common/base-page.js';
 
 export default class PackageFormPage extends BasePage {
   init() {
-    const { $one, $all, api, messageFrom, showToast, escapeHtml, asBoolean, normalizeWord, normalizePackage, editPath, requireLogin, account, packageId, pageMode } = this;
+    const {
+      $one, $all, api, messageFrom, showToast, escapeHtml, asBoolean,
+      normalizeWord, normalizePackage, editPath, navigateTo, requireLogin, account,
+      packageId, pageMode
+    } = this;
     const form = $one('[data-package-form]');
     if (!form) return;
     let id = packageId;
@@ -58,7 +62,7 @@ export default class PackageFormPage extends BasePage {
       filteredCategories = categories.filter((item) => showAll || !needle || item.toLocaleLowerCase('vi-VN').includes(needle)).slice(0, 40);
       activeCategoryIndex = -1;
       topicOptions.innerHTML = filteredCategories.length
-        ? filteredCategories.map((item, index) => `<button class="topic-option" id="topic-option-${index}" type="button" role="option" aria-selected="false" data-topic-value="${escapeHtml(item)}">${escapeHtml(item)}</button>`).join('')
+        ? filteredCategories.map((item, index) => `<button class="topic-option" id="topic-option-${index}" type="button" tabindex="-1" role="option" aria-selected="false" data-topic-value="${escapeHtml(item)}">${escapeHtml(item)}</button>`).join('')
         : `<div class="topic-options-empty">${needle ? 'Chủ đề mới sẽ được lưu khi bạn lưu bộ từ.' : 'Chưa có chủ đề đã lưu.'}</div>`;
       topicOptions.hidden = false;
       category.setAttribute('aria-expanded', 'true');
@@ -68,6 +72,7 @@ export default class PackageFormPage extends BasePage {
     const chooseCategory = (value) => {
       category.value = value;
       pack.category = value.trim();
+      setSavedState('Có thay đổi chưa lưu');
       closeCategoryOptions();
       category.focus();
     };
@@ -260,7 +265,7 @@ export default class PackageFormPage extends BasePage {
         setSavedState('Đã lưu');
         renderWords();
         if (pageMode === 'create') {
-          location.assign(editPath(id));
+          await navigateTo(editPath(id));
           return true;
         }
         showToast(togglePublic
@@ -301,7 +306,10 @@ export default class PackageFormPage extends BasePage {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
         if (topicOptions.hidden) renderCategoryOptions(category.value);
-        setActiveCategory(activeCategoryIndex + (event.key === 'ArrowDown' ? 1 : -1));
+        const nextIndex = activeCategoryIndex < 0
+          ? (event.key === 'ArrowDown' ? 0 : filteredCategories.length - 1)
+          : activeCategoryIndex + (event.key === 'ArrowDown' ? 1 : -1);
+        setActiveCategory(nextIndex);
         return;
       }
       if (event.key === 'Enter' && !topicOptions.hidden && filteredCategories.length) {
@@ -319,7 +327,7 @@ export default class PackageFormPage extends BasePage {
       category.focus();
       renderCategoryOptions('', true);
     });
-    topicOptions?.addEventListener('pointerdown', (event) => event.preventDefault());
+    topicOptions?.addEventListener('mousedown', (event) => event.preventDefault());
     topicOptions?.addEventListener('click', (event) => {
       const option = event.target.closest('[data-topic-value]');
       if (option) chooseCategory(option.dataset.topicValue);
@@ -333,6 +341,7 @@ export default class PackageFormPage extends BasePage {
     api('GET', '/packages/categories').done((response) => {
       categories = Array.isArray(response.data) ? response.data : [];
       addCategory(category.value);
+      if (document.activeElement === category && !topicOptions.hidden) renderCategoryOptions(category.value);
     });
     rows.addEventListener('click', (event) => {
       const remove = event.target.closest('[data-remove-package-word]');
@@ -361,7 +370,7 @@ export default class PackageFormPage extends BasePage {
       if (!id || !window.confirm('Xóa bộ từ này cùng toàn bộ từ bên trong?')) return;
       deleteButton.disabled = true;
       api('DELETE', '/packages/' + encodeURIComponent(id))
-        .done(() => location.assign('/thu-vien'))
+        .done(() => navigateTo('/thu-vien'))
         .fail((xhr) => {
           deleteButton.disabled = false;
           if (xhr.status === 401) { requireLogin(); return; }

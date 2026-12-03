@@ -2,7 +2,11 @@ import { BasePage } from '../common/base-page.js';
 
 export default class DashboardPage extends BasePage {
   init() {
-    const { $one, $all, api, messageFrom, showToast, escapeHtml, number, normalizePackage, packagePath, editPath, studyPath, progressOf, setAccount, requireLogin, formatMonth, renderCalendar, account } = this;
+    const {
+      $one, $all, api, messageFrom, showToast, escapeHtml, number, normalizePackage,
+      packagePath, editPath, studyPath, progressOf, setAccount, requireLogin,
+      formatMonth, renderCalendar, account
+    } = this;
     const monthStart = new Date();
     monthStart.setDate(1);
     monthStart.setHours(0, 0, 0, 0);
@@ -10,7 +14,7 @@ export default class DashboardPage extends BasePage {
     let pendingRequest = null;
 
     const load = () => {
-      const month = shownMonth.getFullYear() + '-' + String(shownMonth.getMonth() + 1).padStart(2, '0');
+      const month = formatMonth(shownMonth);
       if (pendingRequest?.readyState !== 4) pendingRequest?.abort();
       pendingRequest = api('GET', '/dashboard?month=' + encodeURIComponent(month));
       pendingRequest.done((response) => {

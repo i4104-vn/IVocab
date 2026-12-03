@@ -1,5 +1,5 @@
 (function () {
-  import('./common/application.js')
+  import('/assets/js/common/application.js')
     .then(({ boot }) => boot())
     .catch((error) => {
       console.error('Không khởi tạo được IVocab:', error);

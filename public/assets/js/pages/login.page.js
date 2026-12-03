@@ -2,7 +2,7 @@ import { BasePage } from '../common/base-page.js';
 
 export default class LoginPage extends BasePage {
   init() {
-    const { $one, $all, api, messageFrom, setAccount, requireLogin } = this;
+    const { $one, $all, api, messageFrom, setAccount, safeNextPath, navigateTo } = this;
     const form = $one('[data-login-form]');
     if (!form) return;
     const email = $one('[data-login-email]', form);
@@ -65,7 +65,7 @@ export default class LoginPage extends BasePage {
           button?.classList.add('is-ok');
           button?.removeAttribute('aria-busy');
           if (live) live.textContent = 'Đã đăng nhập';
-          window.setTimeout(() => location.assign(safeNextPath()), 450);
+          window.setTimeout(() => navigateTo(safeNextPath()), 450);
         })
         .fail((xhr) => {
           button?.classList.remove('is-busy');

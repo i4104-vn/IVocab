@@ -2,7 +2,10 @@ import { BasePage } from '../common/base-page.js';
 
 export default class LibraryPage extends BasePage {
   init() {
-    const { $one, api, messageFrom, showToast, escapeHtml, normalizePackage, packagePath, editPath, studyPath, progressOf, requireLogin } = this;
+    const {
+      $one, api, messageFrom, showToast, escapeHtml, normalizePackage,
+      packagePath, editPath, studyPath, progressOf, requireLogin
+    } = this;
     const list = $one('[data-library-list]');
     if (!list) return;
     const count = $one('[data-library-count]');

@@ -2,7 +2,7 @@ import { BasePage } from '../common/base-page.js';
 
 export default class SignupPage extends BasePage {
   init() {
-    const { $one, api, showToast, setAccount } = this;
+    const { $one, api, messageFrom, showToast, setAccount, navigateTo } = this;
     const form = $one('[data-signup-form]');
     if (!form) return;
     form.addEventListener('submit', (event) => {
@@ -15,7 +15,7 @@ export default class SignupPage extends BasePage {
         .done((response) => {
           setAccount(response.data?.user);
           showToast('Tài khoản đã được tạo.');
-          window.setTimeout(() => location.assign('/'), 350);
+          window.setTimeout(() => navigateTo('/'), 350);
         })
         .fail((xhr) => showToast(messageFrom(xhr, 'Không tạo được tài khoản.')))
         .always(() => {

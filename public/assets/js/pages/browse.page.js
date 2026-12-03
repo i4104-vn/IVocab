@@ -2,7 +2,10 @@ import { BasePage } from '../common/base-page.js';
 
 export default class BrowsePage extends BasePage {
   init() {
-    const { $one, $all, api, messageFrom, showToast, escapeHtml, asBoolean, number, normalizePackage, formatDate, requireLogin, account } = this;
+    const {
+      $one, $all, api, messageFrom, showToast, escapeHtml, asBoolean,
+      number, normalizePackage, formatDate, requireLogin, account
+    } = this;
     const table = $one('[data-public-packages]');
     if (!table) return;
     const search = $one('[data-public-search]');

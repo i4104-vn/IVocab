@@ -1,3 +1,5 @@
+import { navigateTo } from './page-loading.js';
+
 export function showToast(message) {
   const toast = document.querySelector('[data-toast]');
   if (!toast) return;
@@ -82,5 +84,5 @@ export function formatDate(value) {
 }
 
 export function requireLogin() {
-  location.assign('/dang-nhap?next=' + encodeURIComponent(location.pathname + location.search));
+  navigateTo('/dang-nhap?next=' + encodeURIComponent(location.pathname + location.search));
 }
